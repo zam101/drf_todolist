@@ -20,11 +20,17 @@ from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView
 )
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+
+from api.views import RegisterView
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include("api.urls")),
+    path("api/token/", TokenObtainPairView.as_view()),
+    path("api/token/refresh/", TokenRefreshView.as_view()),
+    path("api/register/", RegisterView.as_view()),
     # schema
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
 
